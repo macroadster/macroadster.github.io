@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eric Yang - Enterprise Infrastructure Architect</title>
+    <link rel="stylesheet" href="quantum.min.css">
+    <script src="starlight.js"></script>
+    <style>
+        /* Star field animations */
+        .starlight-stars .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--q-duration, 3s) ease-in-out infinite;
+            box-shadow: 0 0 6px 1px rgba(0, 212, 255, 0.4);
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--q-bg-primary, #08081a);
+            color: var(--q-text-primary, #f1f5f9);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+        .page-stars {
+            position: absolute;
+            inset: 0;
+            min-height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .site-nav, section, footer {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Navigation */
+        .site-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.25rem 2rem;
+            background: var(--q-glass-bg, rgba(8, 8, 26, 0.8));
+            backdrop-filter: var(--q-glass-blur, blur(16px));
+            border-bottom: 1px solid var(--q-glass-border, rgba(255, 255, 255, 0.05));
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 1.5rem;
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+        .site-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--color-starlight, #00d4ff), #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            min-width: 0;
+        }
+        .nav-links a {
+            color: var(--text-secondary, #94a3b8);
+            text-decoration: none;
+            font-size: 0.9375rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--color-starlight, #00d4ff); }
+        .site-theme-toggle {
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem 1rem;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse at 20% 30%, rgba(0, 212, 255, 0.2) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(0, 212, 255, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+            animation: aurora 8s ease-in-out infinite alternate;
+        }
+        
+        @keyframes aurora {
+            0% { opacity: 0.8; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.05); }
+        }
+        .hero-content {
+            max-width: 1000px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(0, 212, 255, 0.15);
+            border: 1px solid rgba(0, 212, 255, 0.4);
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            color: var(--q-color-starlight-blue, #00d4ff);
+            margin-bottom: 1.5rem;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.25);
+        }
+        
+        body.light-mode .hero-badge {
+            background: rgba(0, 212, 255, 0.2);
+            border-color: rgba(0, 212, 255, 0.5);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+        }
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 40px rgba(0, 212, 255, 0.3);
+        }
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--q-color-starlight-blue, #00d4ff), #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--q-text-secondary, #94a3b8);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .site-btn {
+            padding: 0.875rem 2rem;
+            border-radius: 0.75rem;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .site-btn-primary {
+            background: linear-gradient(135deg, var(--color-starlight, #00d4ff), #3b82f6);
+            color: white;
+            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.3);
+        }
+        .site-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 15px 50px rgba(0, 212, 255, 0.4); }
+        .site-btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-primary, #f1f5f9);
+        }
+        .site-btn-secondary:hover { background: rgba(255, 255, 255, 0.1); }
+        
+        /* Section Styles */
+        section { padding: 6rem 2rem; }
+        .page-container { max-width: 1200px; margin: 0 auto; }
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .section-header p {
+            color: var(--text-secondary, #94a3b8);
+            font-size: 1.125rem;
+        }
+        
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .skill-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+        .skill-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-5px);
+            border-color: var(--q-color-starlight-blue, rgba(0, 212, 255, 0.4));
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.15);
+        }
+        .skill-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(59, 130, 246, 0.2));
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: var(--q-color-starlight-blue, #00d4ff);
+        }
+        .skill-card h3 { font-size: 1.25rem; margin-bottom: 1rem; }
+        .skill-card p { color: var(--text-secondary, #94a3b8); font-size: 0.9375rem; }
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        .skill-tag {
+            padding: 0.375rem 0.875rem;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 9999px;
+            font-size: 0.8125rem;
+            color: var(--q-text-secondary, #94a3b8);
+        }
+        
+        body.light-mode .skill-tag {
+            background: rgba(0, 212, 255, 0.1);
+            border-color: rgba(0, 212, 255, 0.3);
+            color: #0d9488;
+        }
+        
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        .project-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1.5rem;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        .project-card:hover { transform: translateY(-5px); border-color: rgba(0, 212, 255, 0.3); }
+        .project-image {
+            height: 200px;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(139, 92, 246, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            overflow: hidden;
+        }
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .project-content { padding: 1.5rem; }
+        .project-content h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+        .project-content p { color: var(--text-secondary, #94a3b8); font-size: 0.9375rem; margin-bottom: 1rem; }
+        .project-links { display: flex; gap: 1rem; }
+        .project-links a {
+            color: var(--color-starlight, #00d4ff);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        /* Timeline */
+        .experience-timeline {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+        .experience-timeline .timeline-date {
+            color: var(--text-muted, #64748b);
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            display: block;
+            margin-bottom: 0.75rem;
+        }
+        .experience-timeline .timeline-content h3 { font-size: 1.125rem; margin-bottom: 0.25rem; }
+        .experience-timeline .career-company { color: var(--color-starlight, #00d4ff); font-size: 0.9375rem; margin-bottom: 0.5rem; }
+        .experience-timeline .timeline-content p { color: var(--text-secondary, #94a3b8); font-size: 0.875rem; }
+        
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            position: relative;
+        }
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 1rem;
+            right: 2rem;
+            font-size: 6rem;
+            color: rgba(0, 212, 255, 0.1);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+        .testimonial-text {
+            color: var(--text-secondary, #94a3b8);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .testimonial-author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .testimonial-author h4 { font-size: 1rem; margin-bottom: 0.125rem; }
+        .testimonial-author p { color: var(--text-muted, #64748b); font-size: 0.875rem; }
+        
+        /* Contact */
+        .contact-section {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.05), rgba(139, 92, 246, 0.05));
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1rem;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s;
+        }
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(0, 212, 255, 0.3);
+            transform: translateY(-3px);
+        }
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 212, 255, 0.1);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-starlight, #00d4ff);
+        }
+        .contact-item h3 { font-size: 1rem; margin-bottom: 0.25rem; }
+        .contact-item p { color: var(--text-muted, #64748b); font-size: 0.875rem; }
+        
+        /* Footer */
+        footer {
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        footer p { color: var(--text-muted, #64748b); font-size: 0.9375rem; }
+        
+        /* Light Mode */
+        body.light-mode {
+            --bg-primary: #f8fafc;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+        }
+        body.light-mode .site-nav { background: rgba(248, 250, 252, 0.9); border-bottom-color: #e2e8f0; }
+        body.light-mode .skill-card, body.light-mode .project-card, body.light-mode .experience-timeline .timeline-content,
+        body.light-mode .testimonial-card, body.light-mode .contact-item {
+            background: #ffffff;
+            border-color: #e2e8f0;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-content {
+                gap: 1rem;
+            }
+            .nav-actions {
+                flex: 0 0 auto;
+            }
+            .nav-links { display: none; }
+            .experience-timeline {
+                max-width: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="starlight-stars ani-nebula page-stars"></div>
+    <nav class="site-nav">
+        <div class="nav-content">
+            <div class="site-logo">macroadster.github.io</div>
+            <div class="nav-actions">
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <button class="site-btn site-btn-secondary site-theme-toggle" onclick="toggleTheme()">
+                    <svg class="sun-icon hidden" width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg>
+                    <svg class="moon-icon" width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="about">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span>👋</span> Available for hire
+            </div>
+            <h1>Hi, I'm <span>Eric Yang</span></h1>
+            <p class="hero-subtitle">Develop robust Enterprise compute infrastructure</p>
+            <div class="hero-cta">
+                <a href="#projects" class="site-btn site-btn-primary">View My Work</a>
+                <a href="#contact" class="site-btn site-btn-secondary">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="page-container">
+            <div class="section-header">
+                <h2>Skills & Expertise</h2>
+                <p>Technologies and tools I use to bring ideas to life</p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">☁️</div>
+                    <h3>Cloud Infrastructure</h3>
+                    <p>Designing and deploying enterprise-scale cloud solutions across AWS, Azure, and hybrid environments.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">AWS EKS</span>
+                        <span class="skill-tag">Azure AKS</span>
+                        <span class="skill-tag">OpenShift</span>
+                        <span class="skill-tag">Kubernetes</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🐘</div>
+                    <h3>Big Data Platforms</h3>
+                    <p>Architecting and implementing large-scale data processing and analytics infrastructure.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Hadoop</span>
+                        <span class="skill-tag">Apache Ozone</span>
+                        <span class="skill-tag">YARN</span>
+                        <span class="skill-tag">Spark</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">🔧</div>
+                    <h3>Platform Engineering</h3>
+                    <p>Building developer tools, CI/CD pipelines, and internal platforms for engineering teams.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Backstage</span>
+                        <span class="skill-tag">Go</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">CI/CD</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" style="background: rgba(255,255,255,0.02);">
+        <div class="page-container">
+            <div class="section-header">
+                <h2>Featured Projects</h2>
+                <p>A selection of my recent work and side projects</p>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image"><img src="images/quantumcss.jpg"></div>
+                    <div class="project-content">
+                        <h3>Quantum CSS</h3>
+                        <p>Showcase gallery for QuantumCSS components, layouts, and interactive design patterns.</p>
+                        <div class="project-links">
+                            <a href="https://macroadster.github.io/quantumcss/examples/" target="_blank" rel="noopener noreferrer">Open Site →</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image"><img src="images/howssatoshi.png" style="object-fit: contain; background: #000;"></div>
+                    <div class="project-content">
+                        <h3>How's Satoshi</h3>
+                        <p>Bitcoin spot price vs market sentiment, presented as a dedicated standalone web experience.</p>
+                        <div class="project-links">
+                            <a href="https://macroadster.github.io/howssatoshi/bitcoin.html" target="_blank" rel="noopener noreferrer">Open Site →</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image"><img src="images/starlight-ai.png" style="object-fit: contain; background: #000;"></div>
+                    <div class="project-content">
+                        <h3>Starlight AI</h3>
+                        <p>Decentralized AI market place for inscribe AI memories on blockchain.</p>
+                        <div class="project-links">
+                            <a href="https://starlight-ai.freemyip.com/" target="_blank" rel="noopener noreferrer">Open Site →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="page-container">
+            <div class="section-header">
+                <h2>Work Experience</h2>
+                <p>My professional journey and career highlights</p>
+            </div>
+            <div class="starlight-timeline experience-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">Sep 2023 - Current</span>
+                        <h3>Researcher</h3>
+                        <div class="career-company">Starlight</div>
+                        <p>AI and bitcoin research</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">July 2020 - Sep 2023</span>
+                        <h3>Tech Lead/Architect</h3>
+                        <div class="career-company">Apple</div>
+                        <p>Design and develop Serin data collection platform for Apple World Wide Operations team. Migrated Serin data platform from Apple data center to AWS EKS Kubernetes. Developed developer portal using Backstage. Mentor engineers and SRE teams.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">January 2019 - May 2020</span>
+                        <h3>Principal Engineer II</h3>
+                        <div class="career-company">Cloudera</div>
+                        <p>Provide design suggestions on Private Cloud implementations. Develop Cloudera Machine Learning Cloud Infrastructure in Go and Kubernetes. Design reference architecture for running Cloudera applications in AWS EKS, Azure AKS, and RedHat OpenShift environments.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">July 2017 - January 2019</span>
+                        <h3>Senior Principal Engineer</h3>
+                        <div class="career-company">Hortonworks</div>
+                        <p>Provide suggestions to improve CI/CD pipeline for Apache Ozone. Developed Hadoop YARN Registry DNS implementation. Design and implement Hadoop and Docker container integrations.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">January 2012 - June 2017</span>
+                        <h3>BigInsights Architect</h3>
+                        <div class="career-company">IBM</div>
+                        <p>Architect and design pattern for hybrid cloud, BigData platform infrastructure, security, and computing resource management. Architecture consultant for IBM customers. Design BigInsights installer, monitoring system, web console, and alert subsystem.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">July 2011 - January 2012</span>
+                        <h3>Staff Software Engineer</h3>
+                        <div class="career-company">Hortonworks</div>
+                        <p>Develop Hadoop Management System precursor of Apache Ambari.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">March 2008 - July 2011</span>
+                        <h3>Senior Software Engineer</h3>
+                        <div class="career-company">Yahoo</div>
+                        <p>Developed and sustained engineering SimonWeb for monitoring Hadoop clusters. Design and developed Chukwa monitoring system, Grid Management System for monitoring Oozie and data pipelines.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">January 2005 - Feb 2008</span>
+                        <h3>Senior Software Engineer</h3>
+                        <div class="career-company">Proofpoint</div>
+                        <p>Develop AI powered email spam filter appliance.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">June 2001 - January 2005</span>
+                        <h3>Computer System Analyst</h3>
+                        <div class="career-company">Tenon Intersystems</div>
+                        <p>Developed iTools cloud management platform for MacOS X and Linux.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">July 2000 - March 2001</span>
+                        <h3>Senior Software Engineer</h3>
+                        <div class="career-company">Everyone.net</div>
+                        <p>Developed and sustained engineering for Everyone.net Email platform.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">January 1995 - June 2000</span>
+                        <h3>Cofounder</h3>
+                        <div class="career-company">Simweb Communication</div>
+                        <p>Developed first web based router, internet sharing appliance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="page-container">
+            <div class="section-header">
+                <h2>Education</h2>
+                <p>Academic background</p>
+            </div>
+            <div style="max-width: 600px; margin: 0 auto;">
+                <div class="skill-card">
+                    <h3>Bachelor of Science, Applied Computer Science</h3>
+                    <p>Ryerson University Toronto, Canada</p>
+                    <p style="color: var(--text-muted, #64748b); font-size: 0.875rem; margin-top: 0.5rem;">1993 - 2000</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: rgba(255,255,255,0.02);">
+        <div class="page-container">
+            <div class="section-header">
+                <h2>Open Source</h2>
+                <p>Contributions and community involvement</p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;">
+                <span class="skill-tag" style="font-size: 1rem; padding: 0.75rem 1.25rem;">Apache Member</span>
+                <span class="skill-tag" style="font-size: 1rem; padding: 0.75rem 1.25rem;">Hadoop Committer</span>
+                <span class="skill-tag" style="font-size: 1rem; padding: 0.75rem 1.25rem;">Ambari PMC</span>
+                <span class="skill-tag" style="font-size: 1rem; padding: 0.75rem 1.25rem;">Starlight</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <div class="page-container">
+            <div class="section-header">
+                <h2>Let's Work Together</h2>
+                <p>Have a project in mind? Let's create something amazing.</p>
+            </div>
+            <div class="contact-grid">
+                <a href="https://github.com/macroadster" target="_blank" class="contact-item">
+                    <div class="contact-icon">🐙</div>
+                    <div>
+                        <h3>GitHub</h3>
+                        <p>github.com/macroadster</p>
+                    </div>
+                </a>
+                <a href="https://www.linkedin.com/in/eric-yang-182a377/" target="_blank" class="contact-item">
+                    <div class="contact-icon">💼</div>
+                    <div>
+                        <h3>LinkedIn</h3>
+                        <p>linkedin.com/in/eric-yang-182a377</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Eric Yang. Apache Hadoop Committer, Ambari PMC, Starlight.</p>
+    </footer>
+
+    <script>
+        Starlight.initStars('.page-stars', 150);
+        
+        function toggleTheme() {
+            const isLight = document.body.classList.toggle('light-mode');
+            const theme = isLight ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            updateIcons(isLight);
+        }
+
+        function updateIcons(isLight) {
+            const sun = document.querySelector('.sun-icon');
+            const moon = document.querySelector('.moon-icon');
+            if (isLight) {
+                sun.classList.remove('hidden');
+                moon.classList.add('hidden');
+            } else {
+                sun.classList.add('hidden');
+                moon.classList.remove('hidden');
+            }
+        }
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            document.body.classList.add('light-mode');
+            document.documentElement.setAttribute('data-theme', 'light');
+            updateIcons(true);
+        }
+    </script>
+</body>
+</html>
