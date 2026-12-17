@@ -316,7 +316,6 @@ body.light-mode .site-btn-secondary {
     --bp-grid: rgba(56, 189, 248, 0.06);
     --bp-grid-major: rgba(56, 189, 248, 0.13);
     --bp-glow: rgba(0, 212, 255, 0.14);
-    --hero-veil: rgba(8, 8, 26, 0.8);
 }
 body.light-mode .hero {
     --bp-line: rgba(37, 99, 235, 0.85);
@@ -325,15 +324,14 @@ body.light-mode .hero {
     --bp-grid: rgba(37, 99, 235, 0.09);
     --bp-grid-major: rgba(37, 99, 235, 0.18);
     --bp-glow: rgba(59, 130, 246, 0.14);
-    --hero-veil: rgba(248, 250, 252, 0.7);
 }
-body.light-mode .bp-stage { opacity: 0.6; }
+body.light-mode .bp-stage { opacity: 0.85; }
 .hero-bg {
     position: absolute;
     inset: 0;
     pointer-events: none;
     background:
-        radial-gradient(ellipse at 50% 40%, var(--bp-glow) 0%, transparent 62%),
+        radial-gradient(ellipse at 66% 42%, var(--bp-glow) 0%, transparent 60%),
         linear-gradient(var(--bp-grid-major) 1px, transparent 1px),
         linear-gradient(90deg, var(--bp-grid-major) 1px, transparent 1px),
         linear-gradient(var(--bp-grid) 1px, transparent 1px),
@@ -361,18 +359,29 @@ body.light-mode .bp-stage { opacity: 0.6; }
         linear-gradient(var(--bp-line-dim), var(--bp-line-dim)) bottom right / 1px 26px;
     background-repeat: no-repeat;
 }
-.hero-blueprint {
-    position: absolute;
-    inset: 0;
-    display: flex;
+.hero-grid {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: var(--site-max);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 3.5rem;
     align-items: center;
-    justify-content: center;
+}
+.hero-visual {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+.hero-blueprint {
     pointer-events: none;
 }
 .bp-stage {
     position: relative;
-    width: min(1000px, 96vw);
-    opacity: 0.42;
+    width: 100%;
+    opacity: 0.9;
 }
 .bp-stage svg { width: 100%; height: auto; overflow: visible; }
 .bp-scene { display: none; }
@@ -428,17 +437,14 @@ body.light-mode .bp-sweep { background: linear-gradient(180deg, transparent, rgb
     0% { top: -15%; opacity: 1; }
     100% { top: 105%; opacity: 0; }
 }
-.hero-vignette {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: radial-gradient(ellipse 62% 50% at 50% 46%, var(--hero-veil) 0%, transparent 74%);
+.hero-visual-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.1rem;
 }
 .hero-titleblock {
-    position: absolute;
-    right: 2rem;
-    bottom: 2rem;
-    z-index: 2;
     display: flex;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 0.65rem;
@@ -452,12 +458,9 @@ body.light-mode .hero-titleblock { background: rgba(248, 250, 252, 0.65); }
 .hero-titleblock .tb-cell { padding: 0.5rem 0.9rem; border-left: 1px solid var(--bp-line-dim); white-space: nowrap; }
 .hero-titleblock .tb-cell:first-child { border-left: none; }
 .hero-cycledots {
-    position: absolute;
-    left: 2rem;
-    bottom: 2.55rem;
-    z-index: 2;
     display: flex;
     gap: 0.5rem;
+    flex: 0 0 auto;
 }
 .hero-cycledots i {
     width: 7px; height: 7px;
@@ -471,14 +474,23 @@ body.light-mode .hero-titleblock { background: rgba(248, 250, 252, 0.65); }
     box-shadow: 0 0 8px var(--bp-line);
 }
 @media (max-width: 720px) {
-    .hero-titleblock, .hero-cycledots { display: none; }
+    .hero-visual-meta { display: none; }
+}
+/* Two-column hero only on desktop; below that, stack text above the drawing */
+@media (max-width: 1023px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 2.75rem; text-align: center; }
+    .hero-subtitle { margin: 0 auto 2rem; }
+    .hero-cta { justify-content: center; }
+    .hero-stats { display: flex; justify-content: center; flex-wrap: wrap; }
+}
+/* Tighten the titleblock so it fits the drawing column on small desktops */
+@media (min-width: 1024px) and (max-width: 1180px) {
+    .hero-titleblock { font-size: 0.58rem; }
+    .hero-titleblock .tb-cell { padding: 0.45rem 0.7rem; }
 }
 
 .hero-content {
-    max-width: 1000px;
-    text-align: center;
-    position: relative;
-    z-index: 1;
+    min-width: 0;
 }
 .hero-badge {
     display: inline-flex;
@@ -499,7 +511,7 @@ body.light-mode .hero-badge {
     box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
 }
 .hero h1 {
-    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
     font-weight: 800;
     line-height: 1.1;
     margin-bottom: 1.5rem;
@@ -515,22 +527,21 @@ body.light-mode .hero-badge {
 .hero-subtitle {
     font-size: 1.25rem;
     color: var(--text-2);
-    max-width: 640px;
-    margin: 0 auto 2rem;
+    max-width: 36rem;
+    margin: 0 0 2rem;
 }
 .hero-cta {
     display: flex;
     gap: 1rem;
-    justify-content: center;
+    justify-content: flex-start;
     flex-wrap: wrap;
     margin-bottom: 3rem;
 }
 
 /* Hero stats strip */
 .hero-stats {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
     list-style: none;
 }
@@ -684,6 +695,7 @@ body.light-mode .skill-card {
     gap: 2rem;
 }
 .project-card {
+    position: relative;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
@@ -754,8 +766,21 @@ body.light-mode .project-card {
     align-items: center;
     gap: 0.35rem;
     transition: gap 0.25s;
+    /* QuantumCSS sets a global a{position:relative} — undo it so the
+       stretched ::after anchors to .project-card, not to the link itself */
+    position: static;
 }
 .project-links a:hover { gap: 0.6rem; }
+/* Whole-card click target: the link stretches over the entire card */
+.project-links a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+}
+.project-card:focus-within {
+    border-color: var(--border-strong);
+}
 
 /* ---------- Experience timeline ---------- */
 .experience-timeline {

@@ -60,6 +60,19 @@
         });
     })();
 
+    /* ---------- Project cards: whole-card click target ---------- */
+    (function projectCards() {
+        const cards = document.querySelectorAll('.project-card');
+        if (!cards.length) return;
+        cards.forEach(card => {
+            card.addEventListener('click', (e) => {
+                if (e.target.closest('a, button')) return; // native link click
+                const link = card.querySelector('.project-links a');
+                if (link) window.open(link.href, '_blank', 'noopener');
+            });
+        });
+    })();
+
     /* ---------- Scroll progress bar ---------- */
     (function scrollProgress() {
         const bar = document.getElementById('scroll-progress-bar');
